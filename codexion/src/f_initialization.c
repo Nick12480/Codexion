@@ -6,30 +6,44 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 20:00:37 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/09/16 19:13:13 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:05:35 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
+static int	init_dongle(t_dongle *dongle)
+{
+	dongle->taken = 0;
+	dongle->available_at = 0;
+	dongle->queue.size = 0;
+	dongle->ticket = 0;
+	if (pthread_mutex_init(&dongle->mutex, NULL) != 0)
+		return (0);
+	if (pthread_cond_init(&dongle->cond, NULL) != 0)
+	{
+		pthread_mutex_destroy(&dongle->mutex);
+		return (0);
+	}
+	return (1);
+}
+
 int	init_dongles(t_sim *sim)
 {
 	int	i;
-	int	j;
 
-	j = 0;
-	i = 0;
-	sim->dongles = malloc(sizeof (t_dongle) * sim->number_of_coders);
+	sim->dongles = malloc(sizeof(t_dongle) * sim->number_of_coders);
 	if (!sim->dongles)
 		return (0);
+	i = 0;
 	while (i < sim->number_of_coders)
 	{
-		if (pthread_mutex_init(&sim->dongles[i].mutex, NULL) != 0)
+		if (!init_dongle(&sim->dongles[i]))
 		{
-			while (j < i)
+			while (i-- > 0)
 			{
-				pthread_mutex_destroy(&sim->dongles[j].mutex);
-				j++;
+				pthread_cond_destroy(&sim->dongles[i].cond);
+				pthread_mutex_destroy(&sim->dongles[i].mutex);
 			}
 			free(sim->dongles);
 			return (0);

@@ -6,7 +6,7 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 22:41:39 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/09/16 19:17:59 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/25 18:00:21 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,19 +78,7 @@ void	*coder_routine(void *arg)
 	{
 		coder->state = THINKING;
 		prinf_s(coder, "wants dongles");
-		pthread_mutex_lock(&coder->sim->scheduler_mutex);
-		coder->waiting_since = get_time();
-		pthread_mutex_unlock(&coder->sim->scheduler_mutex);
-		while (1)
-		{
-			if (is_my_turn(coder) && take_dongles(coder))
-				break ;
-			usleep(1000);
-		}
-		pthread_mutex_lock(&coder->sim->scheduler_mutex);
-		coder->waiting_since = 0;
-		pthread_mutex_unlock(&coder->sim->scheduler_mutex);
-		prinf_s(coder, "got dongles");
+		take_dongles(coder);
 		coder->state = COMPILING;
 		prinf_s(coder, "is compiling");
 		coder->last_action = get_time();
@@ -113,7 +101,6 @@ void	*coder_routine(void *arg)
 	}
 	return (NULL);
 }
-
 
 int	check_burnout(t_coder *coder)
 {
