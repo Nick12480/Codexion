@@ -6,7 +6,7 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 20:00:37 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/12/25 15:05:35 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/29 13:22:57 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,6 @@ int	init_coders(t_sim *sim)
 	while (i < sim->number_of_coders)
 	{
 		sim->coders[i].id = i + 1;
-		sim->coders[i].last_action = sim->start_time;
 		sim->coders[i].waiting_since = 0;
 		sim->coders[i].state = THINKING;
 		sim->coders[i].dead = 0;
@@ -82,6 +81,7 @@ int	init_threads(t_sim *sim, pthread_t *threads)
 	while (i < sim->number_of_coders)
 	{
 		sim->coders[i].sim = sim;
+        sim->coders[i].last_action = sim->start_time;
 		if (pthread_create(&threads[i], NULL,
 				coder_routine, &sim->coders[i]) != 0)
 			return (0);

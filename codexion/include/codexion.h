@@ -6,7 +6,7 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 22:23:57 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/12/25 18:03:27 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/28 14:50:32 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,7 @@ typedef struct s_sim
 	t_dongle		*dongles;
 	t_coder			*coders;
 	long long		start_time;
+	pthread_mutex_t	state_mutex;
 	pthread_mutex_t	scheduler_mutex;
 	int				sim_over;
 }	t_sim;
@@ -102,13 +103,14 @@ int			wait_threads(t_sim *sim, pthread_t *threads);
 long long	get_time(void);
 void		*coder_routine(void *arg);
 int			p_i(int ac, char **av, t_sim *sim);
-int			check_burnout(t_coder *coder);
 void		smart_sleep(t_coder *coder, long long duration);
 void		prinf_s(t_coder *coder, char *message);
-void		print_c(t_coder *coder);
 void		heap_push(t_heap *heap, t_request request);
 void		heap_pop(t_heap *heap);
 void		acquire_dongle(t_coder *coder, int index);
 void		drop_dongle(t_coder *coder, int index);
 void		take_dongles(t_coder *coder);
 void		release_dongles(t_coder *coder);
+int			is_over(t_sim *sim);
+void		str_over(t_sim *sim);
+void		*monitor_routine(void *arg);

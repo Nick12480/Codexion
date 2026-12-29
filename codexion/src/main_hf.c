@@ -6,63 +6,25 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 22:41:39 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/12/25 18:00:21 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/28 14:47:11 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
-int	is_valide_to_scheduler(int ac, char **av)
+static void	start_compile(t_coder *coder)
 {
-	int	i;
-	int	j;
-
-	i = 1;
-	j = 0;
-	if (ac != 9)
-	{
-		printf("1");
-		fprintf((FILE *)1, "%s", "Unacceptable number of arguments");
-		return (0);
-	}
-	while (i <= 7)
-	{
-		while (av[i][j])
-		{
-			if (!ft_isdigit (av[i][j]))
-			{
-				printf("%s", "Unacceptable argument input\n");
-				return (0);
-			}
-			j++;
-		}
-		j = 0;
-		i++;
-	}
-	return (1);
+	pthread_mutex_lock(&coder->sim->state_mutex);
+	coder->last_action = get_time();
+	pthread_mutex_unlock(&coder->sim->state_mutex);
+	prinf_s(coder, "is compiling");
 }
 
-int	valideit_the_scheduler(char **av)
+static void	finish_compeile(t_coder *coder)
 {
-	if (!(!strcmp (av[8], "fifo") || !strcmp (av[8], "edf")))
-	{
-		printf("%s", "Unacceptable argument input");
-		return (0);
-	}
-	return (1);
-}
-
-int	convert_args(char **av, t_sim *sim)
-{
-	sim->number_of_coders = atoi(av[1]);
-	sim->time_to_burnout = atoi(av[2]);
-	sim->time_to_compile = atoi(av[3]);
-	sim->time_to_debug = atoi(av[4]);
-	sim->time_to_refactor = atoi(av[5]);
-	sim->number_of_compiles_required = atoi(av[6]);
-	sim->dongle_cooldown = atoi(av[7]);
-	sim->scheduler = av[8];
-	return (1);
+	pthread_mutex_lock(&coder->sim->state_mutex);
+	coder->compiles_done++;
+	pthread_mutex_unlock(&coder->sim->state_mutex);
 }
 
 void	*coder_routine(void *arg)
@@ -70,50 +32,18 @@ void	*coder_routine(void *arg)
 	t_coder	*coder;
 
 	coder = (t_coder *)arg;
-	coder->last_action = get_time();
-	coder->dead = 0;
-	prinf_s(coder, "started");
-	while (coder->compiles_done
-		< coder->sim->number_of_compiles_required)
+	while (!is_over(coder->sim)
+	&& coder->compiles_done < coder->sim->number_of_compiles_required)
 	{
-		coder->state = THINKING;
-		prinf_s(coder, "wants dongles");
 		take_dongles(coder);
-		coder->state = COMPILING;
-		prinf_s(coder, "is compiling");
-		coder->last_action = get_time();
+		start_compile(coder);
 		smart_sleep(coder, coder->sim->time_to_compile);
-		if (coder->dead)
-			return (release_dongles(coder), NULL);
-		coder->compiles_done++;
-		print_c(coder);
+		finish_compeile(coder);
 		release_dongles(coder);
-		coder->state = DEBUGGING;
-		prinf_s(coder, "debugging");
-		smart_sleep(coder, coder->sim->time_to_debug);
-		if (coder->dead)
-			return (release_dongles(coder), NULL);
-		coder->state = REFACTORING;
-		prinf_s(coder, "refactoring");
+		prinf_s(coder, "is debugging");
+		smart_sleep(coder,coder->sim->time_to_debug);
+		prinf_s(coder, "is refactoring");
 		smart_sleep(coder, coder->sim->time_to_refactor);
-		if (coder->dead)
-			return (release_dongles(coder), NULL);
 	}
 	return (NULL);
-}
-
-int	check_burnout(t_coder *coder)
-{
-	long long	now;
-
-	now = get_time();
-	if (now - coder->last_action >= coder->sim->time_to_burnout)
-	{
-		coder->dead = 1;
-		printf("%lld Coder %d burned out\n",
-			now - coder->sim->start_time,
-			coder->id);
-		return (1);
-	}
-	return (0);
 }

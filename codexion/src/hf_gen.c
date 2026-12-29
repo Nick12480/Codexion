@@ -6,7 +6,7 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 22:51:43 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/09/14 19:25:14 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/28 14:40:57 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,9 @@ long long	get_time(void)
 
 void	prinf_s(t_coder *coder, char *message)
 {
-	printf("%lld Coder %d %s\n",
-		get_time() - coder->sim->start_time, coder->id,
-		message);
-}
-
-void	print_c(t_coder *coder)
-{
-	printf("%lld Coder %d comiled (%d/%d)\n",
-		get_time() - coder->sim->start_time,
-		coder->id, coder->compiles_done,
-		coder->sim->number_of_compiles_required);
+	pthread_mutex_lock(&coder->sim->state_mutex);
+	if(!coder->sim->sim_over)
+		printf("%lld %d %s\n", get_time() - coder->sim->start_time,
+			coder->id, message);
+	pthread_mutex_unlock(&coder->sim->state_mutex);
 }
