@@ -6,13 +6,13 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:33:59 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/12/25 17:57:28 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/30 13:24:00 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/codexion.h"
 
-void	take_dongles(t_coder *coder)
+int	take_dongles(t_coder *coder)
 {
 	int	first;
 	int	second;
@@ -24,10 +24,16 @@ void	take_dongles(t_coder *coder)
 		first = second;
 		second = coder->id - 1;
 	}
-	acquire_dongle(coder, first);
+	if (!acquire_dongle(coder, first))
+		return (0);
 	prinf_s(coder, "has taken a dongle");
-	acquire_dongle(coder, second);
+	if (!acquire_dongle(coder, second))
+	{
+		drop_dongle(coder, first);
+		return (0);
+	}
 	prinf_s(coder, "has taken a dongle");
+	return (1);
 }
 
 void	release_dongles(t_coder *coder)

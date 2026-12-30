@@ -6,7 +6,7 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 22:41:39 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/12/28 14:47:11 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:14:29 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ void	*coder_routine(void *arg)
 	while (!is_over(coder->sim)
 	&& coder->compiles_done < coder->sim->number_of_compiles_required)
 	{
-		take_dongles(coder);
+		if (!take_dongles(coder))
+			break;
 		start_compile(coder);
 		smart_sleep(coder, coder->sim->time_to_compile);
 		finish_compeile(coder);

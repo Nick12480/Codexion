@@ -6,7 +6,7 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/08 22:23:57 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/12/28 14:50:32 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/30 13:32:07 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,10 +107,12 @@ void		smart_sleep(t_coder *coder, long long duration);
 void		prinf_s(t_coder *coder, char *message);
 void		heap_push(t_heap *heap, t_request request);
 void		heap_pop(t_heap *heap);
-void		acquire_dongle(t_coder *coder, int index);
+int 		acquire_dongle(t_coder *coder, int index);
 void		drop_dongle(t_coder *coder, int index);
-void		take_dongles(t_coder *coder);
+int 		take_dongles(t_coder *coder);
 void		release_dongles(t_coder *coder);
 int			is_over(t_sim *sim);
 void		str_over(t_sim *sim);
 void		*monitor_routine(void *arg);
+void		wake_all(t_sim *sim);
+

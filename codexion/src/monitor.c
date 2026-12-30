@@ -6,7 +6,7 @@
 /*   By: mverzilo <mverzilo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 12:34:37 by mverzilo          #+#    #+#             */
-/*   Updated: 2026/12/28 14:20:36 by mverzilo         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:12:59 by mverzilo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,5 +69,6 @@ void	*monitor_routine(void *arg)
 			set_over(sim);
 		usleep(1000);
 	}
+	wake_all(sim);
 	return (NULL);
 }
