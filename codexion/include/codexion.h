@@ -43,7 +43,6 @@ typedef struct s_request
 	int			coder_id;
 }	t_request;
 
-
 typedef struct s_heap
 {
 	t_request	items[2];
@@ -107,12 +106,11 @@ void		smart_sleep(t_coder *coder, long long duration);
 void		prinf_s(t_coder *coder, char *message);
 void		heap_push(t_heap *heap, t_request request);
 void		heap_pop(t_heap *heap);
-int 		acquire_dongle(t_coder *coder, int index);
+int			acquire_dongle(t_coder *coder, int index);
 void		drop_dongle(t_coder *coder, int index);
-int 		take_dongles(t_coder *coder);
+int			take_dongles(t_coder *coder);
 void		release_dongles(t_coder *coder);
 int			is_over(t_sim *sim);
 void		str_over(t_sim *sim);
 void		*monitor_routine(void *arg);
 void		wake_all(t_sim *sim);
-

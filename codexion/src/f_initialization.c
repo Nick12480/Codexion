@@ -83,7 +83,7 @@ int	init_threads(t_sim *sim, pthread_t *threads)
 	while (i < sim->number_of_coders)
 	{
 		sim->coders[i].sim = sim;
-        sim->coders[i].last_action = sim->start_time;
+		sim->coders[i].last_action = sim->start_time;
 		if (pthread_create(&threads[i], NULL,
 				coder_routine, &sim->coders[i]) != 0)
 			return (0);

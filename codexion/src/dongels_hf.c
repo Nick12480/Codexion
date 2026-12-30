@@ -12,7 +12,6 @@
 
 #include "../include/codexion.h"
 
-
 void	smart_sleep(t_coder *coder, long long duration)
 {
 	long long	start;

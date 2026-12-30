@@ -25,8 +25,8 @@ static void	wait_for_turn(t_coder *coder, t_dongle *dongle)
 	struct timespec	until;
 
 	while (!is_over(coder->sim)
-	&& (dongle->queue.items[0].coder_id != coder->id
-		|| dongle->taken || get_time() < dongle->available_at))
+		&& (dongle->queue.items[0].coder_id != coder->id
+			|| dongle->taken || get_time() < dongle->available_at))
 	{
 		if (dongle->queue.items[0].coder_id != coder->id || dongle->taken)
 			pthread_cond_wait(&dongle->cond, &dongle->mutex);

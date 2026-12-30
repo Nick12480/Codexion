@@ -33,16 +33,16 @@ void	*coder_routine(void *arg)
 
 	coder = (t_coder *)arg;
 	while (!is_over(coder->sim)
-	&& coder->compiles_done < coder->sim->number_of_compiles_required)
+		&& coder->compiles_done < coder->sim->number_of_compiles_required)
 	{
 		if (!take_dongles(coder))
-			break;
+			break ;
 		start_compile(coder);
 		smart_sleep(coder, coder->sim->time_to_compile);
 		finish_compeile(coder);
 		release_dongles(coder);
 		prinf_s(coder, "is debugging");
-		smart_sleep(coder,coder->sim->time_to_debug);
+		smart_sleep(coder, coder->sim->time_to_debug);
 		prinf_s(coder, "is refactoring");
 		smart_sleep(coder, coder->sim->time_to_refactor);
 	}

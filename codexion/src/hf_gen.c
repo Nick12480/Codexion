@@ -30,7 +30,7 @@ long long	get_time(void)
 void	prinf_s(t_coder *coder, char *message)
 {
 	pthread_mutex_lock(&coder->sim->state_mutex);
-	if(!coder->sim->sim_over)
+	if (!coder->sim->sim_over)
 		printf("%lld %d %s\n", get_time() - coder->sim->start_time,
 			coder->id, message);
 	pthread_mutex_unlock(&coder->sim->state_mutex);

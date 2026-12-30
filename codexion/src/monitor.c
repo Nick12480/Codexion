@@ -54,13 +54,13 @@ void	*monitor_routine(void *arg)
 	t_sim	*sim;
 	int		i;
 	int		finished;
-	
+
 	sim = (t_sim *)arg;
 	while (!is_over(sim))
 	{
 		i = 0;
 		finished = 0;
-		while(i < sim->number_of_coders)
+		while (i < sim->number_of_coders)
 		{
 			finished += check_coder(&sim->coders[i]);
 			i++;

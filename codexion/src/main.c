@@ -33,7 +33,7 @@ int	main(int ac, char **av)
 {
 	t_sim		sim;
 	pthread_t	*threads;
-    pthread_t   monitor;
+	pthread_t	monitor;
 
 	if (!(p_i(ac, av, &sim)))
 		return (1);
