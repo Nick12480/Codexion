@@ -40,10 +40,11 @@ int	init_dongles(t_sim *sim)
 	{
 		if (!init_dongle(&sim->dongles[i]))
 		{
-			while (i-- > 0)
+			while (i > 0)
 			{
 				pthread_cond_destroy(&sim->dongles[i].cond);
 				pthread_mutex_destroy(&sim->dongles[i].mutex);
+				i--;
 			}
 			free(sim->dongles);
 			return (0);
@@ -64,6 +65,7 @@ int	init_coders(t_sim *sim)
 	while (i < sim->number_of_coders)
 	{
 		sim->coders[i].id = i + 1;
+		sim->coders[i].compiles_done = 0;
 		sim->coders[i].waiting_since = 0;
 		sim->coders[i].state = THINKING;
 		sim->coders[i].dead = 0;
